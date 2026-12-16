@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101412">
+  <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Gym Jensley">
@@ -14,7 +14,9 @@
   <script defer src="routine.js"></script>
   <script defer src="storage.js"></script>
   <script defer src="guides.js"></script>
+  <script defer src="timer.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="editor.js"></script>
 </head>
 <body>
   <!-- Cabecera común: identidad y meta personal. -->
@@ -27,17 +29,35 @@
       <div class="section-title"><h2>Entrenamiento</h2><label class="date-label"><span class="sr">Fecha de la sesión</span><input id="date" type="date"></label></div>
       <div id="tabs" class="tabs" aria-label="Días de entrenamiento"></div>
       <div class="session-card"><div class="session-heading"><div><p id="dayLabel" class="eyebrow"></p><h2 id="workoutName"></h2></div><div class="progress-number"><strong id="progressCount"></strong><small>series</small></div></div><p id="muscles" class="muted"></p><div class="progress" role="progressbar" aria-label="Series completas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div><div class="session-actions"><button id="copyPrevious" class="quiet">↶ Cargas anteriores</button><span id="percent" class="muted"></span></div></div>
-      <div class="section-title exercise-title"><h2>Ejercicios</h2><span class="muted" id="exerciseCount"></span></div>
+      <!-- Inicio manual del descanso; el contador flotante permanece visible al desplazarse. -->
+      <div class="rest-launch"><span class="rest-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M18 5l2 2"/></svg></span><div class="rest-label"><strong>Descanso</strong><small>Entre series</small></div><!-- Duración libre en minutos y segundos, guardada en este dispositivo. -->
+      <div class="rest-duration" role="group" aria-label="Duración del descanso"><label><span>Min</span><input id="restMinutes" type="number" inputmode="numeric" min="0" max="99" step="1" value="1" required aria-label="Minutos de descanso"></label><span class="rest-colon" aria-hidden="true">:</span><label><span>Seg</span><input id="restSeconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="30" required aria-label="Segundos de descanso"></label></div><button id="restStart" class="rest-start" aria-label="Iniciar descanso">▶</button></div>
+      <div class="section-title exercise-title"><h2>Ejercicios</h2><div class="exercise-tools"><span class="muted" id="exerciseCount"></span><button id="editRoutine" class="quiet">✎ Editar</button></div></div>
       <div id="exercises"></div>
       <details class="panel"><summary>Notas de la sesión</summary><textarea id="sessionNote" rows="3" placeholder="Añadir nota…"></textarea><button id="resetChecks" class="quiet">Desmarcar series</button><button id="copySession" class="quiet">Copiar resumen</button></details>
       <button id="finish" class="primary full">Guardar sesión</button><p id="saveState" class="save-state" role="status"></p>
     </section>
     <!-- Historial y ajustes se mantienen fuera de la pantalla principal. -->
     <section id="historyScreen" class="screen" hidden><div class="section-title"><h2>Historial</h2><span class="muted" id="historyCount"></span></div><div id="history"></div></section>
-    <section id="settings" class="screen" hidden><h2>Ajustes</h2><div class="panel settings-panel"><label>Tu nombre<input id="profileName" maxlength="40" placeholder="Nombre"></label><label>Peso actual (lb)<input id="profileWeight" type="number" min="1" max="1500" step="0.1" placeholder="130"></label><label>Meta (lb)<input id="profileGoal" type="number" min="1" max="1500" step="0.1" placeholder="140"></label><label>Referencias originales<input id="showReferences" type="checkbox"></label></div><h2>Entrenamiento</h2><div class="panel settings-panel"><label>Plan semanal<select id="plan"><option value="4">4 días</option><option value="3">3 días</option></select></label><label>Unidad de peso<select id="unit"><option value="lb">Libras (lb)</option><option value="kg">Kilogramos (kg)</option></select></label></div><h2>Datos</h2><div class="panel settings-panel"><button id="exportJson">Exportar respaldo</button><button id="importJson">Importar respaldo</button><button id="exportCsv">Exportar CSV</button><input id="fileInput" type="file" accept=".json,application/json" hidden><p class="muted">Los registros se guardan en este dispositivo. Haz un respaldo antes de cambiar de teléfono.</p></div><details class="panel"><summary>Método de progresión</summary><p>Sube las repeticiones dentro del rango con buena técnica y 1–2 repeticiones en reserva. Al alcanzar el máximo en todas las series, aumenta un poco el peso.</p><p>Las dos primeras semanas puedes reducir una serie de los ejercicios de tres series. Descansa 2–3 min en compuestos y 1–2 min en aislamientos.</p><p>Miércoles y sábado: descanso. Domingo: trote suave opcional si estás recuperado.</p></details></section>
+    <section id="settings" class="screen" hidden><h2>Ajustes</h2><div class="panel settings-panel"><label>Tu nombre<input id="profileName" maxlength="40" placeholder="Nombre"></label><label>Peso actual (lb)<input id="profileWeight" type="number" min="1" max="1500" step="0.1" placeholder="130"></label><label>Meta (lb)<input id="profileGoal" type="number" min="1" max="1500" step="0.1" placeholder="140"></label><label>Referencias originales<input id="showReferences" type="checkbox"></label><label>Mostrar guías de ejercicios<input id="showGuides" type="checkbox"></label></div><h2>Entrenamiento</h2><div class="panel settings-panel"><label>Plan semanal<select id="plan"><option value="4">4 días</option><option value="3">3 días</option></select></label><label>Unidad de peso<select id="unit"><option value="lb">Libras (lb)</option><option value="kg">Kilogramos (kg)</option></select></label></div><h2>Descanso</h2><div class="panel settings-panel"><label>Iniciar al marcar una serie<input id="restAuto" type="checkbox"></label><label>Sonido al terminar<input id="restSound" type="checkbox"></label></div><h2>Datos</h2><div class="panel settings-panel"><button id="exportJson">Exportar respaldo</button><button id="importJson">Importar respaldo</button><button id="exportCsv">Exportar CSV</button><input id="fileInput" type="file" accept=".json,application/json" hidden><p class="muted">Los registros se guardan en este dispositivo. Haz un respaldo antes de cambiar de teléfono.</p></div><details class="panel"><summary>Método de progresión</summary><p>Sube las repeticiones dentro del rango con buena técnica y 1–2 repeticiones en reserva. Al alcanzar el máximo en todas las series, aumenta un poco el peso.</p><p>Las dos primeras semanas puedes reducir una serie de los ejercicios de tres series. Descansa 2–3 min en compuestos y 1–2 min en aislamientos.</p><p>Miércoles y sábado: descanso. Domingo: trote suave opcional si estás recuperado.</p></details></section>
   </main>
+  <!-- Editor de plantillas personales: no altera el historial. -->
+  <dialog id="editorDialog" aria-labelledby="editorTitle">
+    <div class="guide-header"><div><p class="eyebrow">MI RUTINA</p><h2 id="editorTitle">Editar ejercicios</h2></div><button id="closeEditor" aria-label="Cerrar editor">×</button></div>
+    <p id="editorContext" class="muted"></p>
+    <button id="addExercise" class="full editor-add">+ Añadir ejercicio</button>
+    <div id="editorList"></div>
+    <p class="muted editor-note">Las sesiones con datos se conservan. Los cambios se usan en nuevas sesiones.</p>
+    <p id="editorError" role="alert" hidden></p>
+    <div class="editor-footer"><button id="restoreRoutine" class="quiet">Restaurar original</button><button id="saveRoutine" class="primary">Guardar rutina</button></div>
+  </dialog>
   <!-- La guía se abre sin abandonar ni perder la sesión actual. -->
   <dialog id="guideDialog" aria-labelledby="guideTitle"><div class="guide-header"><div><p class="eyebrow">GUÍA DE EJERCICIO</p><h2 id="guideTitle"></h2></div><button id="closeGuide" aria-label="Cerrar guía">×</button></div><div id="guideVisual"></div><p id="guideTip"></p><a id="guideVideo" class="video-link" target="_blank" rel="noopener noreferrer">▷ Buscar video demostrativo</a><p class="muted guide-disclaimer">Esquema orientativo. Ajusta la máquina y verifica la técnica con un entrenador.</p></dialog>
+  <!-- Contador flotante: no interrumpe la edición de pesos ni repeticiones. -->
+  <aside id="restDock" class="rest-dock" hidden aria-label="Cronómetro de descanso">
+    <div class="rest-dock-top"><div class="rest-readout"><small id="restStatus" role="status">DESCANSO</small><strong id="restTime" role="timer" aria-live="off">01:30</strong></div><div class="rest-controls"><button id="restToggle" aria-label="Pausar descanso">Ⅱ</button><button id="restAdd" aria-label="Agregar 15 segundos">+15 s</button><button id="restStop" aria-label="Cerrar descanso">×</button></div></div>
+    <div class="rest-track"><div id="restFill"></div></div>
+  </aside>
   <!-- Navegación inferior: tres secciones sin menús adicionales. -->
   <nav class="bottom-nav" aria-label="Navegación principal">
     <button data-screen="training" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 12h10M5 8v8M3 10v4M19 8v8M21 10v4M7 6v12M17 6v12"/></svg>Rutina</button>

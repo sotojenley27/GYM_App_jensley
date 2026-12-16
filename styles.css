@@ -1,5 +1,5 @@
 /* 1. Tema: cambia estas variables para personalizar los colores. */
-:root { color-scheme: dark; --bg:#101412; --surface:#191f1c; --input:#111613; --line:#2c3730; --text:#f0f5f1; --muted:#9ca9a0; --accent:#b9f5a2; --ink:#152313; --danger:#ffc29d; font: 15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+:root { color-scheme: dark; --bg:#0b1120; --surface:#131e30; --input:#0e1728; --line:#293951; --text:#f3f7ff; --muted:#a7b6cf; --accent:#84b9ff; --ink:#081a35; --danger:#ffc29d; font: 15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--text); }
 [hidden] { display:none !important; }
@@ -29,8 +29,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .set-row { display:grid; grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 48px; align-items:center; gap:8px; margin-top:6px; }
 .set-row.labels { color:var(--muted); font-size:11px; margin-top:0; text-align:center; } .set-index { text-align:center; color:var(--muted); font-size:13px; }
 .set-row input[type=number] { width:100%; min-width:0; text-align:center; padding:5px; font-size:16px; font-variant-numeric:tabular-nums; }
-.check { min-height:44px; display:grid; place-items:center; } .check input { appearance:none; width:26px; height:26px; min-height:0; padding:0; border:1.5px solid #63756a; border-radius:7px; cursor:pointer; display:grid; place-items:center; margin:0; }
-.check input:checked { background:var(--accent); border-color:var(--accent); } .check input:checked::after { content:'✓'; color:var(--ink); font-weight:900; font-size:18px; } .done input[type=number] { border-color:#65825c; }
+.check { min-height:44px; display:grid; place-items:center; } .check input { appearance:none; width:26px; height:26px; min-height:0; padding:0; border:1.5px solid #637b9c; border-radius:7px; cursor:pointer; display:grid; place-items:center; margin:0; }
+.check input:checked { background:var(--accent); border-color:var(--accent); } .check input:checked::after { content:'✓'; color:var(--ink); font-weight:900; font-size:18px; } .done input[type=number] { border-color:#4c80bd; }
 .exercise details { margin-top:9px; } summary { cursor:pointer; color:var(--muted); font-size:12px; padding:8px 0; } .panel summary { color:var(--text); font-size:14px; font-weight:650; } .panel p { margin:8px 0; } textarea { width:100%; resize:vertical; margin-top:6px; } .extra-actions { display:flex; flex-wrap:wrap; gap:12px; } .primary { background:var(--accent); color:var(--ink); border-color:var(--accent); } .full { width:100%; min-height:50px; } .save-state { text-align:center; color:var(--muted); font-size:12px; margin-top:10px; }
 /* 4. Historial, ajustes y navegación fija. */
 .history-item { display:flex; justify-content:space-between; align-items:center; gap:10px; } .history-item p { margin:4px 0 0; } .settings-panel { margin-top:12px; display:grid; gap:12px; } .settings-panel label { display:flex; align-items:center; justify-content:space-between; gap:8px; } .settings-panel button { text-align:left; } .notice { border:1px solid var(--line); background:var(--surface); color:var(--accent); padding:10px; margin-bottom:12px; border-radius:10px; font-size:13px; } .notice.error { color:var(--danger); }
@@ -49,3 +49,54 @@ dialog::backdrop { background:#000b; backdrop-filter:blur(3px); }
 .guide-frames>div { text-align:center; background:var(--input); border:1px solid var(--line); border-radius:12px; padding:8px 2px; }
 .guide-frames svg { width:100%; display:block; } .guide-frames span { color:var(--muted); font-size:12px; }
 #guideTip { font-size:14px; margin:12px 0; }.video-link { color:var(--ink); background:var(--accent); display:block; padding:12px; text-align:center; text-decoration:none; border-radius:10px; font-weight:700; }.guide-disclaimer { margin-top:12px; font-size:11px; }
+
+/* 6. Tema Midnight Blue y cronómetro flotante. La interfaz conserva las tres vistas. */
+:root { --accent-strong:#6d9aff; --accent-soft:#1d3455; --success:#79e0bd; }
+body { background:radial-gradient(ellipse at 50% 0%,#172944 0,transparent 460px),var(--bg); }
+.brand-icon,.primary,.tabs .active { background:linear-gradient(135deg,#a5d1ff,#759eff); border-color:#91b9ff; }
+.goal { background:linear-gradient(120deg,#172740,#131e30); }
+.session-card { background:linear-gradient(145deg,#192a43,#131e30 75%); }
+#progressFill,.rest-track>div { background:linear-gradient(90deg,#789eff,#79d4f7); }
+.rest-launch { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:10px 12px; margin:12px 0; }
+.rest-icon { width:38px; height:38px; flex:none; display:grid; place-items:center; color:var(--accent); background:var(--accent-soft); border-radius:11px; }
+.rest-icon svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.rest-label { flex:1; min-width:0; } .rest-label strong,.rest-label small { display:block; } .rest-label small { color:var(--muted); font-size:11px; }
+.rest-launch select { padding:6px; min-width:68px; font-size:14px; } .rest-start { background:var(--accent); color:var(--ink); border-color:var(--accent); min-width:44px; padding:6px; }
+.rest-dock { position:fixed; z-index:11; bottom:calc(75px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(calc(100% - 28px),672px); background:#182840; border:1px solid #48678e; border-radius:17px; padding:12px 14px 10px; box-shadow:0 12px 35px #0007; }
+.rest-dock-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.rest-readout small { display:block; color:var(--accent); font-size:10px; font-weight:750; letter-spacing:.9px; }
+.rest-readout strong { display:block; font-size:30px; font-variant-numeric:tabular-nums; line-height:1.15; letter-spacing:-1px; }
+.rest-controls { display:flex; gap:6px; } .rest-controls button { min-width:44px; background:#0e192b; padding:6px 9px; font-size:14px; } #restStop { font-size:22px; } #restToggle { background:var(--accent); color:var(--ink); border-color:var(--accent); }
+.rest-track { height:4px; background:#344962; border-radius:6px; overflow:hidden; margin-top:9px; } .rest-track>div { width:100%; height:100%; }
+.rest-dock.finished { border-color:var(--success); } .rest-dock.finished .rest-readout small { color:var(--success); }
+body.rest-visible main { padding-bottom:calc(225px + env(safe-area-inset-bottom)); }
+@media(max-width:360px) { .rest-launch { gap:6px; padding:8px; } .rest-controls { gap:4px; } .rest-controls button { padding:5px 7px; } }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
+/* 7. Editor personal: controles compactos y accesibles desde cualquier móvil. */
+.exercise-tools { display:flex; align-items:center; gap:12px; }
+.exercise-tools button { font-size:13px; }
+#editorDialog { width:min(94%,520px); padding:17px; }
+#editorContext { margin-bottom:12px; }
+.editor-card { background:var(--input); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; display:grid; gap:9px; }
+.editor-card>input { width:100%; font-size:16px; }
+.editor-row,.editor-guide,.editor-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.editor-delete { color:var(--danger); background:transparent; border:none; font-size:12px; padding:5px; min-height:36px; }
+.editor-numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.editor-numbers label { display:grid; gap:4px; color:var(--muted); font-size:12px; }
+.editor-numbers input { width:100%; min-width:0; font-size:16px; padding:6px; }
+.editor-guide { font-size:13px; color:var(--muted); }
+.editor-guide input { accent-color:var(--accent); width:23px; height:23px; min-height:0; }
+.editor-note { margin:12px 0; }
+.editor-footer { position:sticky; bottom:-17px; background:var(--surface); padding:10px 0; }
+#editorError { color:var(--danger); font-size:13px; margin:8px 0; }
+
+.editor-add { margin-bottom:12px; color:var(--accent); }
+
+/* 8. Duración personalizada del descanso. Campos grandes, aptos para el teclado móvil. */
+.rest-duration { display:flex; align-items:flex-end; gap:4px; flex:none; }
+.rest-duration label { display:grid; gap:2px; text-align:center; }
+.rest-duration label span { font-size:10px; color:var(--muted); }
+.rest-duration input { width:49px; min-width:0; padding:5px 2px; text-align:center; font-size:16px; font-variant-numeric:tabular-nums; appearance:textfield; -moz-appearance:textfield; }
+.rest-duration input::-webkit-inner-spin-button,.rest-duration input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.rest-colon { align-self:flex-end; line-height:44px; color:var(--muted); }
+@media(max-width:380px) { .rest-icon { display:none; } .rest-duration input { width:45px; } }

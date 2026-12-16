@@ -1,9 +1,9 @@
 /* Caché de la aplicación, no de los registros. Cambiar VERSION en cada publicación.
    Se prepara una versión completa antes de activarla para evitar mezclar archivos. */
-const VERSION = '1.0.0';
+const VERSION = '1.3.0';
 const PREFIX = 'gym-jensley-shell:' + self.registration.scope + ':';
 const CACHE = PREFIX + VERSION;
-const ASSETS = ['./index.html', './styles.css', './routine.js', './storage.js', './guides.js', './app.js', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+const ASSETS = ['./index.html', './styles.css', './routine.js', './storage.js', './guides.js', './app.js', './timer.js', './editor.js', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 const urls = ASSETS.map(path => new URL(path, self.registration.scope).href);
 const entry = urls[0];
 self.addEventListener('install', event => {

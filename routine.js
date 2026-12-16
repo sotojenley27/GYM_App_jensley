@@ -32,4 +32,17 @@ const workouts = { A: { day: 'Lunes', name: 'Push A', desc: 'Pecho · hombros ·
             E('Bíceps predicador', 2, 10, 12, '20 lb'),
             E('Extensión de cuádriceps', 3, 12, 15, '50 lb'),
             E('Curl femoral en máquina', 3, 10, 15, 'Sin referencia')] } };
-const CONFIG = { referenceWeight: 130, goalWeight: 140, version: "1.0.0" };
+const CONFIG = { referenceWeight: 130, goalWeight: 140, version: "1.3.0" };
+
+// Identificadores estables: cambiar el nombre no rompe la recuperación de cargas.
+// Los planes de tres y cuatro días tienen personalizaciones independientes.
+function originalExercises(workout) {
+    return workouts[workout].ex.map((e, i) => ({ ...e, id: `${workout}-${i}`, guide: true }));
+}
+function templateKey(plan, workout) { return `${plan}|${workout}`; }
+function personalExercises(plan, workout) {
+    return db.customRoutines[templateKey(plan, workout)] ?? originalExercises(workout);
+}
+function makeExerciseId() {
+    return 'custom-' + (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+}

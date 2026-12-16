@@ -54,7 +54,7 @@ const poses = {
     shrug: [standing([85, 80], [85, 112]), pose([80, 25], [80, 38], [80, 94], [85, 72], [85, 104], [80, 122], [80, 151])]
 };
 const frontTypes = new Set(['lateral', 'fly', 'rear', 'shoulder', 'pulldown']);
-const segment = (a, b, color = '#bac9bf', width = 7) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+const segment = (a, b, color = '#b8c8e0', width = 7) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
 function figure(type, p) {
     const { h, s, p: hip, e, w, k, f } = p;
     const front = frontTypes.has(type);
@@ -74,17 +74,17 @@ function figure(type, p) {
         equipment += '<path d="M145 148V8H125M125 8V48"/>';
     if (type === 'calf')
         equipment += '<path d="M67 154H112V160H67Z"/>';
-    let arms = segment(s, e, '#b9f5a2', 6) + segment(e, w, '#b9f5a2', 6);
+    let arms = segment(s, e, '#84b9ff', 6) + segment(e, w, '#84b9ff', 6);
     let legs = segment(hip, k) + segment(k, f);
     if (front) {
-        arms += segment(s, mirror(e), '#b9f5a2', 6) + segment(mirror(e), mirror(w), '#b9f5a2', 6);
+        arms += segment(s, mirror(e), '#84b9ff', 6) + segment(mirror(e), mirror(w), '#84b9ff', 6);
         legs = segment([hip[0] - 7, hip[1]], [hip[0] - 14, k[1]]) + segment([hip[0] - 14, k[1]], [hip[0] - 14, f[1]]) + segment([hip[0] + 7, hip[1]], [hip[0] + 14, k[1]]) + segment([hip[0] + 14, k[1]], [hip[0] + 14, f[1]]);
     }
-    const weight = type === 'bench' || type === 'incline' || type === 'curl' || type === 'hinge' || type === 'shrug' || type === 'lateral' ? `<rect x="${w[0] - 9}" y="${w[1] - 4}" width="18" height="8" rx="2" fill="#79aa6b"/>` : '';
-    return `<svg viewBox="-14 -10 186 180" role="img" aria-label="Esquema del movimiento"><g fill="none" stroke="#5e7165" stroke-width="3" stroke-linecap="round">${equipment}</g><path d="M10 158H155" stroke="#425047" stroke-width="1.5"/>${legs}${segment(s, hip, '#bac9bf', 11)}${arms}<circle cx="${h[0]}" cy="${h[1]}" r="10" fill="#bac9bf"/>${weight}</svg>`;
+    const weight = type === 'bench' || type === 'incline' || type === 'curl' || type === 'hinge' || type === 'shrug' || type === 'lateral' ? `<rect x="${w[0] - 9}" y="${w[1] - 4}" width="18" height="8" rx="2" fill="#5684cb"/>` : '';
+    return `<svg viewBox="-14 -10 186 180" role="img" aria-label="Esquema del movimiento"><g fill="none" stroke="#617899" stroke-width="3" stroke-linecap="round">${equipment}</g><path d="M10 158H155" stroke="#425775" stroke-width="1.5"/>${legs}${segment(s, hip, '#b8c8e0', 11)}${arms}<circle cx="${h[0]}" cy="${h[1]}" r="10" fill="#b8c8e0"/>${weight}</svg>`;
 }
 function openGuide(name) {
-    const data = GUIDES[name];
+    const data = Object.hasOwn(GUIDES, name) ? GUIDES[name] : null;
     document.getElementById('guideTitle').textContent = name;
     const visual = document.getElementById('guideVisual');
     visual.replaceChildren();
