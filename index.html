@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101412">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gym Jensley">
+  <title>Gym Jensley</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="routine.js"></script>
+  <script defer src="storage.js"></script>
+  <script defer src="guides.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Cabecera común: identidad y meta personal. -->
+  <main>
+    <header class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 12h10M5 8v8M3 10v4M19 8v8M21 10v4M7 6v12M17 6v12"/></svg></div><div><p class="eyebrow" id="profileLabel">BITÁCORA PERSONAL</p><h1>Gym Jensley</h1></div><span class="version" id="version"></span></header>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <!-- Entrenamiento: solo controles imprescindibles visibles. -->
+    <section id="training" class="screen">
+      <div class="goal"><span>Meta de peso</span><strong><span id="reference"></span> <span class="muted">→</span> <span id="goal"></span> <small>lb</small></strong></div>
+      <div class="section-title"><h2>Entrenamiento</h2><label class="date-label"><span class="sr">Fecha de la sesión</span><input id="date" type="date"></label></div>
+      <div id="tabs" class="tabs" aria-label="Días de entrenamiento"></div>
+      <div class="session-card"><div class="session-heading"><div><p id="dayLabel" class="eyebrow"></p><h2 id="workoutName"></h2></div><div class="progress-number"><strong id="progressCount"></strong><small>series</small></div></div><p id="muscles" class="muted"></p><div class="progress" role="progressbar" aria-label="Series completas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div><div class="session-actions"><button id="copyPrevious" class="quiet">↶ Cargas anteriores</button><span id="percent" class="muted"></span></div></div>
+      <div class="section-title exercise-title"><h2>Ejercicios</h2><span class="muted" id="exerciseCount"></span></div>
+      <div id="exercises"></div>
+      <details class="panel"><summary>Notas de la sesión</summary><textarea id="sessionNote" rows="3" placeholder="Añadir nota…"></textarea><button id="resetChecks" class="quiet">Desmarcar series</button><button id="copySession" class="quiet">Copiar resumen</button></details>
+      <button id="finish" class="primary full">Guardar sesión</button><p id="saveState" class="save-state" role="status"></p>
+    </section>
+    <!-- Historial y ajustes se mantienen fuera de la pantalla principal. -->
+    <section id="historyScreen" class="screen" hidden><div class="section-title"><h2>Historial</h2><span class="muted" id="historyCount"></span></div><div id="history"></div></section>
+    <section id="settings" class="screen" hidden><h2>Ajustes</h2><div class="panel settings-panel"><label>Tu nombre<input id="profileName" maxlength="40" placeholder="Nombre"></label><label>Peso actual (lb)<input id="profileWeight" type="number" min="1" max="1500" step="0.1" placeholder="130"></label><label>Meta (lb)<input id="profileGoal" type="number" min="1" max="1500" step="0.1" placeholder="140"></label><label>Referencias originales<input id="showReferences" type="checkbox"></label></div><h2>Entrenamiento</h2><div class="panel settings-panel"><label>Plan semanal<select id="plan"><option value="4">4 días</option><option value="3">3 días</option></select></label><label>Unidad de peso<select id="unit"><option value="lb">Libras (lb)</option><option value="kg">Kilogramos (kg)</option></select></label></div><h2>Datos</h2><div class="panel settings-panel"><button id="exportJson">Exportar respaldo</button><button id="importJson">Importar respaldo</button><button id="exportCsv">Exportar CSV</button><input id="fileInput" type="file" accept=".json,application/json" hidden><p class="muted">Los registros se guardan en este dispositivo. Haz un respaldo antes de cambiar de teléfono.</p></div><details class="panel"><summary>Método de progresión</summary><p>Sube las repeticiones dentro del rango con buena técnica y 1–2 repeticiones en reserva. Al alcanzar el máximo en todas las series, aumenta un poco el peso.</p><p>Las dos primeras semanas puedes reducir una serie de los ejercicios de tres series. Descansa 2–3 min en compuestos y 1–2 min en aislamientos.</p><p>Miércoles y sábado: descanso. Domingo: trote suave opcional si estás recuperado.</p></details></section>
+  </main>
+  <!-- La guía se abre sin abandonar ni perder la sesión actual. -->
+  <dialog id="guideDialog" aria-labelledby="guideTitle"><div class="guide-header"><div><p class="eyebrow">GUÍA DE EJERCICIO</p><h2 id="guideTitle"></h2></div><button id="closeGuide" aria-label="Cerrar guía">×</button></div><div id="guideVisual"></div><p id="guideTip"></p><a id="guideVideo" class="video-link" target="_blank" rel="noopener noreferrer">▷ Buscar video demostrativo</a><p class="muted guide-disclaimer">Esquema orientativo. Ajusta la máquina y verifica la técnica con un entrenador.</p></dialog>
+  <!-- Navegación inferior: tres secciones sin menús adicionales. -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button data-screen="training" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 12h10M5 8v8M3 10v4M19 8v8M21 10v4M7 6v12M17 6v12"/></svg>Rutina</button>
+    <button data-screen="historyScreen"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-2v6l4 2"/></svg>Historial</button>
+    <button data-screen="settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Ajustes</button>
+  </nav>
+</body>
+</html>
